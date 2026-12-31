@@ -12,6 +12,12 @@ const poner = (k, v) => { try { localStorage.setItem('ink_'+k, JSON.stringify(v)
 const uid = () => Math.random().toString(36).slice(2,10).toUpperCase();
 const agregar = (t, f) => poner(t, [{ id: uid(), creado: new Date().toISOString(), ...f }, ...leer(t, [])]);
 const muestras = () => CATEGORIAS.flatMap((c,i) => [0,1].map(j => ({ id:`m${i}${j}`, titulo:`${c} ${j+1}`, categoria:c, imagen_url: arte(i*7+j*3+1) })));
+// Fotos de Unsplash (licencia Unsplash). NO son trabajos del estudio: reemplazar antes de publicar.
+const REFERENCIAS = [
+  { id:'mr0', titulo:'Referencia · Toa Heftiba / Unsplash', categoria:'Diseños personalizados', imagen_url:'https://images.unsplash.com/photo-1544026229-4382bd6346f8?fm=jpg&q=70&w=900&auto=format&fit=crop' },
+  { id:'mr1', titulo:'Referencia · Kaixa Pham / Unsplash', categoria:'Diseños personalizados', imagen_url:'https://images.unsplash.com/photo-1684748426526-5ac2f23574cb?fm=jpg&q=70&w=900&auto=format&fit=crop' },
+  { id:'mr2', titulo:'Referencia · Chang Hsien / Unsplash', categoria:'Diseños personalizados', imagen_url:'https://images.unsplash.com/photo-1509965478903-f26fb372b4e3?fm=jpg&q=70&w=900&auto=format&fit=crop' },
+];
 const activa = r => r.estado !== 'cancelada' && r.estado !== 'rechazada';
 
 function reducir(file, max = 900) {
@@ -46,7 +52,7 @@ export async function guardarAjustes(a) {
   ok(await sb.from('ajustes').update(a).eq('id',1).select().single());
 }
 export async function galeria() {
-  if (DEMO) return [...leer('galeria', []), ...muestras()];
+  if (DEMO) return [...leer('galeria', []), ...REFERENCIAS, ...muestras()];
   return ok(await sb.from('galeria').select('*').order('creado',{ascending:false}));
 }
 export async function subirFoto(file) { // solo admin

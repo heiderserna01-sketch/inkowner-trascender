@@ -10,7 +10,7 @@ export const PRECIOS = {
   estilo: {'Blackwork':1,'Realismo':1.3,'Hiperrealismo':1.6,'Lettering':0.9,'Gótico':1.15,'Japonés':1.3,'Neo tradicional':1.2,'Diseños personalizados':1.2}
 };
 export const SITIO = {
-  whatsapp:'', instagram:'', direccion:'[Dirección del estudio]', hero_url:'', artista_foto:'',
+  whatsapp:'', instagram:'', direccion:'[Dirección del estudio]', hero_url:'https://images.unsplash.com/photo-1544026229-4382bd6346f8?fm=jpg&q=70&w=1200&auto=format&fit=crop', artista_foto:'',
   horario:'Lunes a sábado, 10:00 a. m. – 7:00 p. m.',
   dias:[1,2,3,4,5,6], horas:['10:00','12:00','14:00','16:00'],
   artista_nombre:'[Nombre del tatuador]',

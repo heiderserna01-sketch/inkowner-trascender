@@ -19,3 +19,6 @@ Sin configurar Supabase está en **modo demostración**: todo se guarda solo en 
 - Con el dominio definitivo, añade `sitemap.xml`, etiqueta canonical y `og:image`.
 - El anticipo se verifica a mano; no hay pasarela de pago.
 - WhatsApp no permite adjuntar imágenes por enlace: en celular se usa "Compartir"; además quedan en el panel.
+
+## Fotos de referencia
+La portada y tres fotos de la galería vienen de Unsplash (Toa Heftiba, Kaixa Pham, Chang Hsien). No son trabajos del estudio: cámbialas antes de publicar.
