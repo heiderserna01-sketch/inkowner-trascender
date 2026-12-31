@@ -1,0 +1,85 @@
+<!doctype html><html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INKOWNER TRASCENDER | Estudio de tatuajes · Blackwork y Dark Art</title>
+<meta name="description" content="Estudio de tatuajes INKOWNER TRASCENDER: blackwork, realismo, gótico, lettering y diseños personalizados. Cotiza y agenda tu cita.">
+<meta property="og:title" content="INKOWNER TRASCENDER"><meta property="og:description" content="El arte que llevas en la piel, la historia que decides trascender."><meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TattooParlor","name":"INKOWNER TRASCENDER"}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Permanent+Marker&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css"></head><body>
+<header><a class="logo" href="#inicio">INKOWNER<small>Trascender</small></a>
+<button id="menu" aria-label="Menú" aria-expanded="false">☰</button>
+<nav><a href="#portafolio">Portafolio</a><a href="#cotizar">Cotizar</a><a href="#citas">Citas</a><a href="#artista">Artista</a><a href="#contacto">Contacto</a></nav></header>
+<main>
+<section id="inicio" class="hero"><div>
+<p class="marca">INKOWNER TRASCENDER</p>
+<h1>El arte que llevas en la piel, la historia que decides trascender</h1>
+<p class="acciones"><a class="btn solido" href="#cotizar">Solicitar cotización</a><a class="btn" href="#portafolio">Ver portafolio</a></p>
+</div><img id="hero-img" alt="Tatuaje artístico de INKOWNER TRASCENDER" width="520" height="520"></section>
+
+<section id="portafolio"><h2>Portafolio</h2><div id="filtros" class="filtros"></div><div id="galeria" class="galeria"></div></section>
+<dialog id="visor"><button data-v="cerrar" aria-label="Cerrar">✕</button><img alt=""><p></p><button data-v="-1" aria-label="Anterior">‹</button><button data-v="1" aria-label="Siguiente">›</button></dialog>
+
+<section id="cotizar"><h2>Cotiza tu tatuaje</h2>
+<p class="nota">La estimación es <b>preliminar</b>. El precio final lo confirma el tatuador tras revisar diseño, tamaño, ubicación y complejidad.</p>
+<form id="f-cot">
+<label>Nombre<input name="nombre" required minlength="2" maxlength="80" autocomplete="name"></label>
+<label>Edad<input name="edad" type="number" required min="18" max="100"></label>
+<label>WhatsApp<input name="whatsapp" type="tel" required autocomplete="tel" placeholder="300 000 0000"></label>
+<label>Correo (opcional)<input name="email" type="email" maxlength="120"></label>
+<label>Zona del cuerpo<select name="zona" required></select></label>
+<label>Estilo<select name="estilo" required></select></label>
+<label>Ancho (cm)<input name="ancho" type="number" required min="1" max="200" step="0.5"></label>
+<label>Alto (cm)<input name="alto" type="number" required min="1" max="200" step="0.5"></label>
+<label>Color<select name="color"><option>Blanco y negro</option><option>A color</option></select></label>
+<label>Nivel de detalle<select name="detalle"></select></label>
+<label>Presupuesto aproximado (COP)<input name="presupuesto" type="number" min="0" step="10000"></label>
+<label>Fecha tentativa<input name="fecha_tentativa" type="date"></label>
+<label class="ancha">Describe tu idea<textarea name="descripcion" required minlength="10" maxlength="1500" rows="4"></textarea></label>
+<label class="ancha">Imágenes de referencia (máx. 4, JPG/PNG/WEBP, 5 MB c/u)<input id="refs" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+<label class="ancha check"><input type="checkbox" required> Soy mayor de 18 años y presentaré documento de identidad.</label>
+<label class="ancha check"><input type="checkbox" required> Autorizo el tratamiento de mis datos para gestionar esta solicitud.</label>
+<input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+<output id="estimado" class="ancha estimado">Indica el tamaño para ver la estimación.</output>
+<button class="btn solido ancha">Enviar solicitud</button>
+<div class="ancha resultado" role="status"></div>
+</form></section>
+
+<section id="citas"><h2>Reserva tu cita</h2>
+<form id="f-res">
+<label>Nombre<input name="nombre" required minlength="2" maxlength="80"></label>
+<label>Edad<input name="edad" type="number" required min="18" max="100"></label>
+<label>WhatsApp<input name="whatsapp" type="tel" required></label>
+<label>Fecha<input name="fecha" type="date" required></label>
+<fieldset class="ancha"><legend>Horarios disponibles</legend><div class="horas">Elige una fecha.</div></fieldset>
+<label class="ancha">Nota<textarea name="nota" maxlength="500" rows="2"></textarea></label>
+<p class="ancha nota" id="anticipo"></p>
+<input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn solido ancha">Solicitar cita</button><div class="ancha resultado" role="status"></div>
+</form>
+<details><summary>Cancelar o reprogramar mi cita</summary>
+<form id="f-ges">
+<label>Código de reserva<input name="codigo" required></label>
+<label>WhatsApp usado<input name="whatsapp" type="tel" required></label>
+<label>Acción<select name="accion"><option value="reprogramar">Reprogramar</option><option value="cancelar">Cancelar</option></select></label>
+<label class="rep">Nueva fecha<input name="fecha" type="date" required></label>
+<fieldset class="ancha rep"><legend>Nuevo horario</legend><div class="horas">Elige una fecha.</div></fieldset>
+<button class="btn ancha">Aplicar</button><div class="ancha resultado" role="status"></div>
+</form></details></section>
+
+<section id="artista"><h2>El artista</h2><div class="artista"><img id="artista-foto" alt="Tatuador" loading="lazy" width="380" height="380">
+<div><h3 data-s="artista_nombre"></h3><p data-s="trayectoria"></p><blockquote data-s="filosofia"></blockquote><p><b>Especialidades:</b> <span data-s="especialidades"></span></p></div></div></section>
+
+<section id="contacto"><h2>Contacto</h2><div class="artista">
+<div><p><b>Ubicación:</b> <span data-s="direccion"></span></p><p><a id="mapa" target="_blank" rel="noopener">Ver en el mapa</a></p><p><b>Horarios:</b> <span data-s="horario"></span></p><p><a id="ig" target="_blank" rel="noopener">Instagram</a></p></div>
+<form id="f-msg">
+<label class="ancha">Nombre<input name="nombre" required minlength="2" maxlength="80"></label>
+<label class="ancha">WhatsApp o correo<input name="contacto" required minlength="5" maxlength="120"></label>
+<label class="ancha">Mensaje<textarea name="mensaje" required minlength="5" maxlength="1000" rows="4"></textarea></label>
+<input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn ancha">Enviar</button><div class="ancha resultado" role="status"></div></form></div></section>
+</main>
+<footer>© <span id="anio"></span> INKOWNER TRASCENDER · <a href="admin.html" rel="nofollow">Acceso estudio</a></footer>
+<a id="flotante" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a>
+<script type="module" src="js/app.js"></script></body></html>
